@@ -2,18 +2,34 @@
 
 Read this before the README, and before changing anything.
 
+## Where it stands (update this section at the end of every session)
+
+- **Last updated 5 Dec 2026.**
+- The live repo is `benculpin/benculpin.com` (this one). Until 5 Dec 2026 it was
+  called `benculpin.com-next`; GitHub redirects the old name. The old Webflow
+  replica that used to be called `benculpin.com` is now
+  `benculpin/benculpin.com-webflow-backup`.
+- On this Mac the working copy is `~/Projects/benculpin.com`.
+- **Open:** PR for `preview/optimise` (no visible change: lazy-loaded images
+  with real dimensions, trailing-slash links, sitemap, canonical tags, cache
+  headers). Waiting on Ben to merge. Also PR #7 `preview/photo-copyright`.
+- **Adding content:** follow `.claude/skills/add-to-site/SKILL.md`. Ben shares
+  a note, photos, a film or a podcast change; Claude puts it on a preview
+  branch, sends him the preview link, and he merges.
+
 ## What this repo is
 
 **This is the live site.** https://www.benculpin.com is built from `main` in this
-repo by Cloudflare Pages (project `benculpin-com-next`). A push to `main`
+repo by Cloudflare Pages (project `benculpin-com-next`; Cloudflare can't rename
+projects, so that name stays and only shows in preview URLs). A push to `main`
 publishes. There is no staging step in between.
 
 Two other repos exist and are easy to confuse with this one:
 
 | Repo | What it is |
 |---|---|
-| `benculpin/benculpin.com-next` | **this one — live** |
-| `benculpin/benculpin.com` | refund-safe Webflow replica. Do not attach a domain or move DNS to it |
+| `benculpin/benculpin.com` | **this one — live** (was `benculpin.com-next` until 5 Dec 2026) |
+| `benculpin/benculpin.com-webflow-backup` | archived Webflow replica (was `benculpin.com`). Do not edit, attach a domain or move DNS to it |
 | `benculpin/damkind.xyz-next` | the **live** podcast site, Pages project `damkind-xyz-next` |
 | `benculpin/damkind.xyz` | refund-safe replica of the old Webflow podcast site |
 
@@ -162,7 +178,8 @@ Ben the preview URL, and stop. He merges.
 
 ## Known live issues, found 24 Aug 2026
 
-Not yet fixed. Do not "discover" them again.
+Do not "discover" them again. Issue 1 is still open; 2 and 3 are fixed on the
+`preview/optimise` branch (5 Dec 2026) and are live once Ben merges it.
 
 1. **Both apex domains time out over HTTPS.** `https://benculpin.com` and
    `https://damkind.xyz` both hang and return nothing. DNS is at Hover
@@ -178,8 +195,21 @@ Not yet fixed. Do not "discover" them again.
    `/photography/tunisia` to `/photography/tunisia/`, the opposite of the config.
    Every internal link pays a redirect hop. Checked with Site Steward on 24 Aug:
    there is no record of what this setting was for, so it is safe to change.
+   *Fix:* the setting is removed, and `src/integrations/optimise.mjs` adds the
+   slash to internal links after each build.
 3. **No `sitemap.xml`** — it 404s, while `robots.txt` advertises `search=yes`.
-   `@astrojs/sitemap` is not installed.
+   *Fix:* `src/integrations/optimise.mjs` writes `sitemap.xml` from the built
+   pages (no dependency added), and `robots.txt` points to it.
+
+## Post-build optimisation (`src/integrations/optimise.mjs`)
+
+Runs after every `astro build`, on the finished HTML. It must never change how
+the site looks. It adds trailing slashes to internal links, gives every `<img>`
+its real width and height (read from the file, EXIF rotation respected), makes
+all but the first two images on a page load lazily, and writes `sitemap.xml`.
+Source files stay as they are; write links without the slash as before.
+`public/_headers` sets cache headers (a year for hashed `/_astro/*` files, a
+day for `/images/*`). Layout.astro adds canonical and absolute og:image tags.
 
 ## Rejected — do not propose these again
 
@@ -214,9 +244,10 @@ open draft still worth keeping. It is waiting on Ben to say go live.
 
 ## Preparing photos for the web
 
-There is no resize script in this repo; the ones used so far lived on whichever
-machine did the work. If you write one, match what produced the sets already
-live, so a new set does not look different from its neighbours:
+Use `scripts/resize-photos.py` (needs Pillow):
+`python3 scripts/resize-photos.py <camera folder> public/images/photography/<slug>`.
+It matches what produced the sets already live, so a new set does not look
+different from its neighbours:
 
 - Long edge **2000px** max, JPEG **quality 82**
 - Honour EXIF orientation (`ImageOps.exif_transpose` in Pillow, `.rotate()` in sharp)
@@ -232,7 +263,7 @@ Camera masters stay in Ben's personal Drive at
 
 On top of the hard rules above:
 
-- Do not edit the `benculpin/benculpin.com` or `benculpin/damkind.xyz` replicas,
+- Do not edit the `benculpin/benculpin.com-webflow-backup` or `benculpin/damkind.xyz` replicas,
   and do not attach a domain or move DNS to either.
 - Do not put site files on the work or CoWork Drive.
 - Do not give other AI tools GitHub or Cloudflare write access. Cursor already

@@ -4,7 +4,7 @@ How to add a photography set
 You do this in the browser on GitHub. You do not need to edit any code.
 
 1. Open this page in your browser:
-   https://github.com/benculpin/benculpin.com-next
+   https://github.com/benculpin/benculpin.com
 
 2. Click the folder called public, then images, then photography.
 

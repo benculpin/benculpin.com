@@ -15,6 +15,11 @@ const {
   active = '',
   image = '/images/hero-portrait.jpg',
 } = Astro.props;
+const path = Astro.url.pathname;
+const canonicalPath = path === '/' || /\.[a-z0-9]+$/i.test(path) || path.endsWith('/') ? path : `${path}/`;
+const canonical = Astro.site ? new URL(canonicalPath, Astro.site).href : undefined;
+const imageUrl = Astro.site ? new URL(image, Astro.site).href : image;
+const is404 = path.startsWith('/404');
 ---
 <!doctype html>
 <html lang="en">
@@ -25,7 +30,10 @@ const {
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={image} />
+    {canonical && !is404 && <link rel="canonical" href={canonical} />}
+    {canonical && !is404 && <meta property="og:url" content={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={imageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon-32x32.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
