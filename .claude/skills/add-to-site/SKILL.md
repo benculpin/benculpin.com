@@ -63,6 +63,19 @@ the bottom only (see CLAUDE.md, "Locked IA").
   `python3 scripts/resize-photos.py <source folder> public/images/photography/<slug>`
   (2000px long edge, quality 82; needs Pillow: `pip3 install Pillow`).
   Don't upscale anything smaller than that.
+- Tag them with the same copyright metadata as every other photo on the site
+  (needs exiftool: `brew install exiftool`):
+  ```
+  exiftool -m -overwrite_original -P -codedcharacterset=utf8 \
+    -IFD0:Artist="Ben Culpin" -IFD0:Copyright="© Ben Culpin. All rights reserved." \
+    -IPTC:By-line="Ben Culpin" -IPTC:Credit="Ben Culpin" \
+    -IPTC:CopyrightNotice="© Ben Culpin. All rights reserved." \
+    -IPTC:Source="https://www.benculpin.com/photography" \
+    -XMP-dc:Creator="Ben Culpin" -XMP-xmpRights:Marked=True \
+    -XMP-xmpRights:WebStatement="https://www.benculpin.com/photography#look" \
+    public/images/photography/<slug>/*.jpg
+  ```
+  This only adds metadata; the pictures are untouched. No watermarks.
 - Camera originals belong in Ben's **personal** Google Drive,
   `1. Projects / Websites / benculpin.com-photo-drops`. Never the work Drive.
 - `set.txt`: line 1 title, line 2 one-liner with the date (e.g. "May 2026"),

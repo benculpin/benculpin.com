@@ -13,8 +13,11 @@ Read this before the README, and before changing anything.
 - **5 Dec 2026, live:** PR #15 (`preview/optimise`) merged at Ben's request:
   lazy-loaded images with real dimensions, trailing-slash links, sitemap,
   canonical tags, cache headers. No visible change (checked on all 38 pages).
-- **Open:** PR #7 `preview/photo-copyright`, waiting on Ben. The bare-domain
-  HTTPS hang (issue 1 below) needs Ben at Hover.
+- **5 Dec 2026, live:** PR #7 merged at Ben's request. Copyright metadata is
+  in every photo (244, New York included), with pixels byte-identical. For a
+  new set, the add-to-site skill tags it after resizing.
+- **Open:** the bare-domain HTTPS hang (issue 1 below). It needs Ben's
+  Cloudflare and Hover sign-ins; step-by-step in `docs/bare-domain-fix.md`.
 - **Adding content:** follow `.claude/skills/add-to-site/SKILL.md`. Ben shares
   a note, photos, a film or a podcast change; Claude puts it on a preview
   branch, sends him the preview link, and he merges.
