@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import { collections, type Collection } from '../../data/photography';
+import { loadStoryRows, type StoryRow } from '../../data/story-rows';
 
 export function getStaticPaths() {
   return collections.map((collection) => ({
@@ -18,209 +19,8 @@ const { collection } = Astro.props;
 const intro = collection.intro ?? collection.lede;
 const notebookHref = collection.notebook ? `/notebook/${collection.notebook}` : undefined;
 
-type StoryRow = { kind: 'full' | 'pair' | 'bleed'; files: string[] };
-
-const TAIWAN_STORY: StoryRow[] = [
-  { kind: 'bleed', files: ['03.jpg'] },
-  { kind: 'pair', files: ['01.jpg', '02.jpg'] },
-  { kind: 'pair', files: ['04.jpg', '07.jpg'] },
-  { kind: 'pair', files: ['05.jpg', '06.jpg'] },
-  { kind: 'pair', files: ['08.jpg', '13.jpg'] },
-  { kind: 'bleed', files: ['09.jpg'] },
-  { kind: 'pair', files: ['10.jpg', '11.jpg'] },
-  { kind: 'full', files: ['12.jpg'] },
-  { kind: 'pair', files: ['14.jpg', '19.jpg'] },
-  { kind: 'full', files: ['16.jpg'] },
-  { kind: 'pair', files: ['15.jpg', '17.jpg'] },
-  { kind: 'full', files: ['22.jpg'] },
-  { kind: 'bleed', files: ['23.jpg'] },
-  { kind: 'full', files: ['18.jpg'] },
-  { kind: 'pair', files: ['20.jpg', '21.jpg'] },
-];
-
-const PHILIPPINES_STORY: StoryRow[] = [
-  { kind: 'bleed', files: ['05.jpg'] },
-  { kind: 'pair', files: ['01.jpg', '02.jpg'] },
-  { kind: 'pair', files: ['04.jpg', '09.jpg'] },
-  { kind: 'pair', files: ['03.jpg', '07.jpg'] },
-  { kind: 'pair', files: ['06.jpg', '08.jpg'] },
-  { kind: 'full', files: ['10.jpg'] },
-  { kind: 'bleed', files: ['11.jpg'] },
-  { kind: 'full', files: ['13.jpg'] },
-  { kind: 'full', files: ['14.jpg'] },
-  { kind: 'full', files: ['15.jpg'] },
-  { kind: 'pair', files: ['16.jpg', '17.jpg'] },
-  { kind: 'full', files: ['18.jpg'] },
-  { kind: 'pair', files: ['19.jpg', '20.jpg'] },
-  { kind: 'full', files: ['21.jpg'] },
-  { kind: 'pair', files: ['22.jpg', '23.jpg'] },
-  { kind: 'full', files: ['24.jpg'] },
-];
-
-const IBIZA_STORY: StoryRow[] = [
-  // 01 DSC01161 car hand | 02 DSC00653 laugh | 03 DSC00658 sunbathing
-  // 04 IMG_7679 eyes | 05 DSC00720 surprised | 06 DSC00724 quiet dusk
-  // 07 DSC00729 covering eyes | 08 DSC00907 boat houses | 09 DSC00960 finger
-  // 10 DSC01008 pier | 11 DSC01182 cocktail | 12 DSC01189 toast
-  // 13 DSC01009 profile vs sky | 14 DSC01204 night hug | 15 DSC01267 rocky shore
-  // 16 DSC01411 boy at table | 17 IMG_8109 boat jump | 18 DSC01421 Instax
-  { kind: 'bleed', files: ['01.jpg'] },
-  { kind: 'pair', files: ['02.jpg', '03.jpg'] },
-  { kind: 'full', files: ['04.jpg'] },
-  { kind: 'pair', files: ['05.jpg', '06.jpg'] },
-  { kind: 'full', files: ['07.jpg'] },
-  { kind: 'bleed', files: ['08.jpg'] },
-  { kind: 'pair', files: ['09.jpg', '10.jpg'] },
-  { kind: 'full', files: ['11.jpg'] },
-  { kind: 'full', files: ['12.jpg'] },
-  { kind: 'full', files: ['13.jpg'] },
-  { kind: 'bleed', files: ['14.jpg'] },
-  { kind: 'full', files: ['15.jpg'] },
-  { kind: 'full', files: ['16.jpg'] },
-  { kind: 'pair', files: ['17.jpg', '18.jpg'] },
-];
-
-const BERLIN_STORY: StoryRow[] = [
-  { kind: 'bleed', files: ['01.jpg'] },
-  { kind: 'full', files: ['02.jpg'] },
-  { kind: 'pair', files: ['03.jpg', '04.jpg'] },
-  { kind: 'full', files: ['05.jpg'] },
-  { kind: 'full', files: ['06.jpg'] },
-  { kind: 'full', files: ['07.jpg'] },
-  { kind: 'full', files: ['08.jpg'] },
-  { kind: 'pair', files: ['09.jpg', '10.jpg'] },
-  { kind: 'full', files: ['11.jpg'] },
-  { kind: 'full', files: ['12.jpg'] },
-  { kind: 'bleed', files: ['13.jpg'] },
-  { kind: 'pair', files: ['14.jpg', '15.jpg'] },
-  { kind: 'bleed', files: ['16.jpg'] },
-  { kind: 'pair', files: ['17.jpg', '18.jpg'] },
-  { kind: 'bleed', files: ['19.jpg'] },
-  { kind: 'full', files: ['20.jpg'] },
-  { kind: 'full', files: ['21.jpg'] },
-  { kind: 'bleed', files: ['22.jpg'] },
-  { kind: 'bleed', files: ['23.jpg'] },
-  { kind: 'full', files: ['24.jpg'] },
-];
-
-const TUNISIA_STORY: StoryRow[] = [
-  { kind: 'bleed', files: ['01.jpg'] },
-  { kind: 'pair', files: ['02.jpg', '03.jpg'] },
-  { kind: 'full', files: ['04.jpg'] },
-  { kind: 'full', files: ['05.jpg'] },
-  { kind: 'full', files: ['06.jpg'] },
-  { kind: 'bleed', files: ['07.jpg'] },
-  { kind: 'pair', files: ['08.jpg', '09.jpg'] },
-  { kind: 'full', files: ['10.jpg'] },
-  { kind: 'pair', files: ['11.jpg', '12.jpg'] },
-  { kind: 'full', files: ['13.jpg'] },
-  { kind: 'pair', files: ['14.jpg', '15.jpg'] },
-  { kind: 'full', files: ['16.jpg'] },
-  { kind: 'pair', files: ['17.jpg', '18.jpg'] },
-  { kind: 'pair', files: ['19.jpg', '20.jpg'] },
-  { kind: 'pair', files: ['21.jpg', '22.jpg'] },
-  { kind: 'full', files: ['23.jpg'] },
-  { kind: 'bleed', files: ['24.jpg'] },
-  { kind: 'full', files: ['25.jpg'] },
-  { kind: 'full', files: ['26.jpg'] },
-  { kind: 'pair', files: ['27.jpg', '28.jpg'] },
-  { kind: 'full', files: ['29.jpg'] },
-  { kind: 'bleed', files: ['30.jpg'] },
-  { kind: 'pair', files: ['31.jpg', '32.jpg'] },
-  { kind: 'pair', files: ['33.jpg', '34.jpg'] },
-  { kind: 'pair', files: ['35.jpg', '36.jpg'] },
-  { kind: 'bleed', files: ['37.jpg'] },
-  { kind: 'full', files: ['38.jpg'] },
-  { kind: 'pair', files: ['39.jpg', '40.jpg'] },
-  { kind: 'full', files: ['41.jpg'] },
-  { kind: 'bleed', files: ['42.jpg'] },
-  { kind: 'pair', files: ['43.jpg', '44.jpg'] },
-  { kind: 'pair', files: ['45.jpg', '46.jpg'] },
-  { kind: 'full', files: ['47.jpg'] },
-  { kind: 'full', files: ['48.jpg'] },
-  { kind: 'bleed', files: ['49.jpg'] },
-  { kind: 'full', files: ['50.jpg'] },
-];
-
-const CHRISTMAS_STORY: StoryRow[] = [
-  // 01 pudding flame | 02 pegasus glow | 03 pegasus grin
-  // 04 lighting stove | 05 fire going | 06 sofa stocking | 07 Elsa shoes
-  // 08 writing | 09 tree and presents | 10 flopped smiling | 11 kitchen drink
-  // 12 mum and girl drawing | 13 dinner plate | 14 night pram
-  // 15 motion-blur walk | 16 walking toward lights | 17 quilted cap
-  // 18 pink hat | 19 woods holding hands | 20 ghostly light trails
-  // 21 sparkly dress lights | 22 yawn | 23 torch | 24 dinner thumbs-up
-  // 25 pudding faces | 26 NYE rooftop fireworks
-  { kind: 'bleed', files: ['01.jpg'] },
-  { kind: 'pair', files: ['02.jpg', '03.jpg'] },
-  { kind: 'pair', files: ['04.jpg', '05.jpg'] },
-  { kind: 'pair', files: ['06.jpg', '07.jpg'] },
-  { kind: 'full', files: ['08.jpg'] },
-  { kind: 'bleed', files: ['09.jpg'] },
-  { kind: 'full', files: ['10.jpg'] },
-  { kind: 'full', files: ['11.jpg'] },
-  { kind: 'bleed', files: ['12.jpg'] },
-  { kind: 'full', files: ['13.jpg'] },
-  { kind: 'bleed', files: ['14.jpg'] },
-  { kind: 'pair', files: ['15.jpg', '16.jpg'] },
-  { kind: 'full', files: ['17.jpg'] },
-  { kind: 'pair', files: ['18.jpg', '19.jpg'] },
-  { kind: 'bleed', files: ['20.jpg'] },
-  { kind: 'full', files: ['21.jpg'] },
-  { kind: 'full', files: ['22.jpg'] },
-  { kind: 'full', files: ['23.jpg'] },
-  { kind: 'full', files: ['24.jpg'] },
-  { kind: 'full', files: ['25.jpg'] },
-  { kind: 'bleed', files: ['26.jpg'] },
-];
-
-const SPAIN_STORY: StoryRow[] = [
-  // 01 bed faces | 02 mother + toddler sea | 03 woman shouting in water
-  // 04 orange bikini portrait | 05 three women swimming | 06 man kissing toddler
-  // 07 laughing with baby | 08 two women laugh, baby | 09 beach group kiss
-  // 10 sunglasses terrace | 11 breakfast couple | 12 hammock two women
-  // 13 man + sleeping baby hammock | 14 picnic table | 15 pebble beach kiss
-  // 16 lemon print covering eyes | 17 baby kiss close-up | 18 three dresses portrait
-  // 19 girl running wedding | 20 bride and flower girl | 21 dancing under lights
-  { kind: 'bleed', files: ['01.jpg'] },
-  { kind: 'pair', files: ['02.jpg', '03.jpg'] },
-  { kind: 'full', files: ['04.jpg'] },
-  { kind: 'bleed', files: ['05.jpg'] },
-  { kind: 'full', files: ['06.jpg'] },
-  { kind: 'pair', files: ['07.jpg', '08.jpg'] },
-  { kind: 'full', files: ['09.jpg'] },
-  { kind: 'full', files: ['10.jpg'] },
-  { kind: 'full', files: ['11.jpg'] },
-  { kind: 'bleed', files: ['12.jpg'] },
-  { kind: 'pair', files: ['13.jpg', '14.jpg'] },
-  { kind: 'pair', files: ['15.jpg', '16.jpg'] },
-  { kind: 'full', files: ['17.jpg'] },
-  { kind: 'full', files: ['18.jpg'] },
-  { kind: 'pair', files: ['19.jpg', '20.jpg'] },
-  { kind: 'bleed', files: ['21.jpg'] },
-];
-
 const storyRows: StoryRow[] | null =
-  collection.layout === 'story'
-    ? collection.slug === 'taiwan'
-      ? TAIWAN_STORY
-      : collection.slug === 'philippines'
-        ? PHILIPPINES_STORY
-        : collection.slug === 'ibiza'
-          ? IBIZA_STORY
-          : collection.slug === 'berlin'
-            ? BERLIN_STORY
-            : collection.slug === 'tunisia'
-              ? TUNISIA_STORY
-              : collection.slug === 'christmas'
-                ? CHRISTMAS_STORY
-                : collection.slug === 'spain'
-                  ? SPAIN_STORY
-                : collection.images.map((img) => ({
-                  kind: 'full' as const,
-                  files: [img.src.split('/').pop() || ''],
-                }))
-    : null;
+  collection.layout === 'story' ? loadStoryRows(collection.slug) : null;
 
 const openingBleed = storyRows?.[0]?.kind === 'bleed' ? storyRows[0] : null;
 const followingRows = openingBleed && storyRows ? storyRows.slice(1) : storyRows;
@@ -296,3 +96,12 @@ const followingRows = openingBleed && storyRows ? storyRows.slice(1) : storyRows
   )}
   <Lightbox />
 </Layout>
+
+<style>
+  /* Story and project pages only. The photography landing keeps the look line
+     beside the title (see index.astro) — do not centre it there. */
+  .photo-look {
+    justify-content: center;
+    text-align: center;
+  }
+</style>

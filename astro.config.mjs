@@ -1,8 +1,9 @@
 import { defineConfig } from "astro/config";
+import optimise from "./src/integrations/optimise.mjs";
 
 export default defineConfig({
   site: "https://www.benculpin.com",
-  trailingSlash: "never",
+  integrations: [optimise()],
   redirects: {
     "/home": "/photography",
     "/films": "/film",
