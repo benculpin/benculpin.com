@@ -1,5 +1,26 @@
 # Fixing the bare domain (benculpin.com without www)
 
+> **Done for benculpin.com on 5 Dec 2026.** What's set up now:
+> - Cloudflare runs the DNS (zone `benculpin.com` in benculpin@gmail.com's
+>   account, Free plan). Hover's nameservers are now `nancy.ns.cloudflare.com`
+>   and `vin.ns.cloudflare.com`. Hover is still the registrar.
+> - Records: `www` CNAME to `benculpin-com-next.pages.dev`; `benculpin.com`
+>   and `*` (any other subdomain) A `192.0.2.1`, all proxied.
+> - Redirect rule "Bare domain and other subdomains to www": any host but
+>   `www.benculpin.com` gets a 301 to the same path on www, query kept.
+> - Left alone: Bot Preference Sync is off, so `robots.txt` is the site's own;
+>   AI crawler settings are "allow", as before. Hover's old forward is
+>   still listed but does nothing now.
+> - To undo: set Hover's nameservers back to `ns1.hover.com` / `ns2.hover.com`.
+>
+> **damkind.xyz: done the same way on 5 Dec 2026**, same nameservers, same
+> redirect rule (to www.damkind.xyz). Hover's records were copied over as they
+> were, including MX `smtp.google.com`, the Google and Webflow verification
+> TXTs and `mail` CNAME (DNS only). Ben has closed the Dam Kind email, so those
+> mail records can be deleted any time; they do no harm.
+>
+> The steps below are how it was done, kept for reference.
+
 **The problem.** Typing `benculpin.com` (no www) into a browser can hang for
 about 15 seconds. Links and search results are fine, because they use
 `www.benculpin.com`.
