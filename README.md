@@ -52,14 +52,15 @@ purpose, so put the new note where you want it to appear.
 ## Publishing
 
 Work on a branch named `preview/<name>` and push it. Cloudflare builds a preview
-at `https://preview-<name>.benculpin-com-next.pages.dev`. Review it there, then
+at `https://preview-<name>.benculpin-com-next.pages.dev` (the Cloudflare project
+keeps its old name; Cloudflare can't rename projects). Review it there, then
 merge to `main` to go live.
 
 ## Related repos
 
-- [`benculpin/benculpin.com`](https://github.com/benculpin/benculpin.com) —
-  refund-safe replica of the old Webflow site. Not the live site; do not attach a
-  domain to it.
+- [`benculpin/benculpin.com-webflow-backup`](https://github.com/benculpin/benculpin.com-webflow-backup) —
+  archived replica of the old Webflow site (until 5 Dec 2026 this was the repo
+  called `benculpin.com`). Not the live site; do not attach a domain to it.
 - [`benculpin/damkind.xyz-next`](https://github.com/benculpin/damkind.xyz-next) —
   the live podcast site at damkind.xyz, also on Cloudflare Pages.
 - [`benculpin/damkind.xyz`](https://github.com/benculpin/damkind.xyz) —
