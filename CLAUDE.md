@@ -16,8 +16,16 @@ Read this before the README, and before changing anything.
 - **5 Dec 2026, live:** PR #7 merged at Ben's request. Copyright metadata is
   in every photo (244, New York included), with pixels byte-identical. For a
   new set, the add-to-site skill tags it after resizing.
-- **Open:** the bare-domain HTTPS hang (issue 1 below). It needs Ben's
-  Cloudflare and Hover sign-ins; step-by-step in `docs/bare-domain-fix.md`.
+- **5 Dec 2026, fixed:** the bare-domain HTTPS hang (issue 1 below). DNS for
+  benculpin.com moved from Hover to Cloudflare (zone `benculpin.com`, free
+  plan, nameservers `nancy`/`vin.ns.cloudflare.com`), done with Ben signed in.
+  Hover is still the registrar; renewal stays there. Details and how to undo it
+  are in `docs/bare-domain-fix.md`.
+- **5 Dec 2026, same fix for damkind.xyz:** zone `damkind.xyz` in the same
+  Cloudflare account; records copied from Hover (MX, Google and Webflow TXT,
+  `mail` CNAME DNS-only kept as they were, although Ben has closed the Dam
+  Kind email); same redirect rule to www. At 14:30 the .xyz registry had the change
+  but its servers had not yet published it; re-check `https://damkind.xyz`.
 - **Adding content:** follow `.claude/skills/add-to-site/SKILL.md`. Ben shares
   a note, photos, a film or a podcast change; Claude puts it on a preview
   branch, sends him the preview link, and he merges.
@@ -183,8 +191,9 @@ Ben the preview URL, and stop. He merges.
 
 ## Known live issues, found 24 Aug 2026
 
-Do not "discover" them again. Issue 1 is still open; 2 and 3 were fixed and
-went live on 5 Dec 2026 (PR #15).
+Do not "discover" them again. All three were fixed on 5 Dec 2026: 1 by
+moving the DNS for benculpin.com and damkind.xyz to Cloudflare, 2 and 3 in
+PR #15.
 
 1. **Both apex domains time out over HTTPS.** `https://benculpin.com` and
    `https://damkind.xyz` both hang and return nothing. DNS is at Hover
