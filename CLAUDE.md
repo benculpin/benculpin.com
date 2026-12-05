@@ -10,9 +10,11 @@ Read this before the README, and before changing anything.
   replica that used to be called `benculpin.com` is now
   `benculpin/benculpin.com-webflow-backup`.
 - On this Mac the working copy is `~/Projects/benculpin.com`.
-- **Open:** PR for `preview/optimise` (no visible change: lazy-loaded images
-  with real dimensions, trailing-slash links, sitemap, canonical tags, cache
-  headers). Waiting on Ben to merge. Also PR #7 `preview/photo-copyright`.
+- **5 Dec 2026, live:** PR #15 (`preview/optimise`) merged at Ben's request:
+  lazy-loaded images with real dimensions, trailing-slash links, sitemap,
+  canonical tags, cache headers. No visible change (checked on all 38 pages).
+- **Open:** PR #7 `preview/photo-copyright`, waiting on Ben. The bare-domain
+  HTTPS hang (issue 1 below) needs Ben at Hover.
 - **Adding content:** follow `.claude/skills/add-to-site/SKILL.md`. Ben shares
   a note, photos, a film or a podcast change; Claude puts it on a preview
   branch, sends him the preview link, and he merges.
@@ -178,8 +180,8 @@ Ben the preview URL, and stop. He merges.
 
 ## Known live issues, found 24 Aug 2026
 
-Do not "discover" them again. Issue 1 is still open; 2 and 3 are fixed on the
-`preview/optimise` branch (5 Dec 2026) and are live once Ben merges it.
+Do not "discover" them again. Issue 1 is still open; 2 and 3 were fixed and
+went live on 5 Dec 2026 (PR #15).
 
 1. **Both apex domains time out over HTTPS.** `https://benculpin.com` and
    `https://damkind.xyz` both hang and return nothing. DNS is at Hover
