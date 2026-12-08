@@ -1,0 +1,12 @@
+bleed 01        # swimmers under the storm, silver water
+pair 02 03      # harbour at low tide / boats below the harbour wall
+full 04         # the tower on the red cliff
+
+pair 05 06      # on the cobbles / cap in the last light
+full 07         # the sauna stove
+
+bleed 08        # the road at dusk
+pair 09 10      # winding the kite in / tangled in the kite
+
+full 11         # silhouette, hair in the wind
+bleed 12        # three on the wall, the moon coming up

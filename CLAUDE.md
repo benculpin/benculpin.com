@@ -4,7 +4,7 @@ Read this before the README, and before changing anything.
 
 ## Where it stands (update this section at the end of every session)
 
-- **Last updated 5 Dec 2026.**
+- **Last updated 8 Dec 2026.**
 - The live repo is `benculpin/benculpin.com` (this one). Until 5 Dec 2026 it was
   called `benculpin.com-next`; GitHub redirects the old name. The old Webflow
   replica that used to be called `benculpin.com` is now
@@ -26,6 +26,9 @@ Read this before the README, and before changing anything.
   `mail` CNAME DNS-only kept as they were, although Ben has closed the Dam
   Kind email); same redirect rule to www. At 14:30 the .xyz registry had the change
   but its servers had not yet published it; re-check `https://damkind.xyz`.
+- **8 Dec 2026, live:** PR #19 `preview/scotland` merged at Ben's request:, the Scotland set (July
+  2026, 12 photos + cover, story layout), sent from Ben's phone. Five of its photos were in the deleted Kite day dummy; Ben chose
+  them himself for this set, so that rule does not block them.
 - **Adding content:** follow `.claude/skills/add-to-site/SKILL.md`. Ben shares
   a note, photos, a film or a podcast change; Claude puts it on a preview
   branch, sends him the preview link, and he merges.
