@@ -22,13 +22,20 @@ const strategy = [
   { title: 'Visual Strategic Stories', body: 'Tell stories that travel with words, photography, and film.', img: '/images/about/visual-stories.jpg' },
 ];
 
+// Photos for Jon and Pierre-Laurent go in only once they have said yes; until then, initials.
+const quotes = [
+  { text: "He's one of our favourites! We love working with him!", name: 'Jason Fulton', role: 'This Memento - Amsterdam', img: '/images/about/jason.jpg' },
+  { text: "He's smart. He's creative. He's mindful.", name: 'Jon Haywood', role: 'Senior Design Strategist & Choice Engineer, Philips', initials: 'JH' },
+  { text: 'Ultimately, he knows how to turn mere observations into actionable insights.', name: 'Pierre-Laurent Baudey', role: 'Brand Growth Partner', initials: 'PB' },
+];
+
 const logos = [
-  { src: '/images/about/logo-nike.png', alt: 'Nike' },
-  { src: '/images/about/logo-huawei.png', alt: 'Huawei' },
-  { src: '/images/about/logo-tesla.png', alt: 'Tesla' },
-  { src: '/images/about/logo-emirates.png', alt: 'Emirates' },
-  { src: '/images/about/logo-idh.jpeg', alt: 'IDH' },
-  { src: '/images/about/logo-vans.png', alt: 'Vans' },
+  { src: '/images/about/logos/nike.png', alt: 'Nike', mark: 'nike' },
+  { src: '/images/about/logos/huawei.png', alt: 'Huawei', mark: 'huawei' },
+  { src: '/images/about/logos/tesla.png', alt: 'Tesla', mark: 'tesla' },
+  { src: '/images/about/logos/emirates.png', alt: 'Emirates', mark: 'emirates' },
+  { src: '/images/about/logos/idh.png', alt: 'IDH', mark: 'idh' },
+  { src: '/images/about/logos/vans.png', alt: 'Vans', mark: 'vans' },
 ];
 
 const teams = [
@@ -73,15 +80,19 @@ const technology = [
 
   <section class="quote-logos">
     <div class="quote-logos-inner">
-      <div class="quote-card">
-        <p class="q">“He's one of our favourites! We love working with him!”</p>
-        <div class="quote-who">
-          <img src="/images/about/jason.jpg" alt="Jason Fulton" />
-          <div>Jason Fulton<br />This Memento - Amsterdam</div>
-        </div>
+      <div class="quotes">
+        {quotes.map((q) => (
+          <figure>
+            <blockquote>“{q.text}”</blockquote>
+            <figcaption>
+              {q.img ? <img src={q.img} alt="" /> : <span class="initials" aria-hidden="true">{q.initials}</span>}
+              <div><span class="who">{q.name}</span><br />{q.role}</div>
+            </figcaption>
+          </figure>
+        ))}
       </div>
-      <div class="logo-grid">
-        {logos.map((l) => <img src={l.src} alt={l.alt} />)}
+      <div class="logo-row">
+        {logos.map((l) => <img class={`logo-${l.mark}`} src={l.src} alt={l.alt} />)}
       </div>
     </div>
   </section>

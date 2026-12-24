@@ -340,51 +340,79 @@ p { margin: 0 0 1em; }
 .quote-logos-inner {
   max-width: var(--page);
   margin: 0 auto;
+}
+.quotes {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 48px;
-  align-items: center;
 }
-.quote-card {
-  background: var(--pale);
-  padding: 28px 28px 24px;
+.quotes figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
 }
-.quote-card .q {
+.quotes blockquote {
+  flex: 1;
+  margin: 0 0 24px;
   font-family: "Source Serif 4", Georgia, serif;
   font-size: 1.2rem;
   font-weight: 400;
   line-height: 1.45;
-  margin-bottom: 20px;
   color: var(--black);
 }
-.quote-who {
+.quotes figcaption {
   display: flex;
   align-items: center;
   gap: 14px;
+  min-height: 72px;
   font-size: 0.9rem;
+  line-height: 1.45;
   color: var(--muted);
 }
-.quote-who img {
-  width: 44px;
-  height: 44px;
+.quotes .who { color: var(--text); }
+.quotes img,
+.quotes .initials {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
   object-fit: cover;
-  border-radius: 0;
 }
-.logo-grid {
+.quotes .initials {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 36px 48px;
   place-items: center;
+  background: var(--pale);
+  border: 1px solid var(--hairline);
 }
-.logo-grid img {
-  max-width: 96px;
-  max-height: 48px;
-  width: auto;
-  object-fit: contain;
+/* Each mark has its own height so the six look equally heavy side by side. */
+.logo-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  margin-top: 56px;
+  padding-top: 48px;
+  border-top: 1px solid var(--hairline);
 }
+.logo-row img { width: auto; height: 28px; }
+.logo-row .logo-huawei { height: 25px; }
+.logo-row .logo-tesla { height: 38px; }
+.logo-row .logo-emirates { height: 52px; }
+.logo-row .logo-idh { height: 27px; }
+.logo-row .logo-vans { height: 40px; }
 @media (max-width: 767px) {
-  .quote-logos-inner { grid-template-columns: 1fr; }
-  .logo-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .quotes { grid-template-columns: 1fr; gap: 40px; }
+  .quotes blockquote { margin-bottom: 16px; }
+  .quotes figcaption { min-height: 0; }
+  .logo-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px 20px;
+    justify-items: center;
+    margin-top: 48px;
+    padding-top: 40px;
+  }
+  .logo-row img { max-width: 100%; object-fit: contain; }
 }
 .jam {
   color: #fff;
