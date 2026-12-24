@@ -32,7 +32,7 @@ Read this before the README, and before changing anything.
 - **24 Dec 2026, on a preview branch, waiting on Ben:** four small fixes
   (branch `claude/project-thread-c6kcpz`). The What is Research? slides are
   hosted here instead of SlideShare, using the 21 March 2023 PDF from Ben's
-  personal Drive (Ben to confirm the version). Notebook tab title, typos in
+  personal Drive (Ben confirmed the version). Notebook tab title, typos in
   five notes, and a lighter About portrait (1620x1080).
 - **Adding content:** follow `.claude/skills/add-to-site/SKILL.md`. Ben shares
   a note, photos, a film or a podcast change; Claude puts it on a preview
