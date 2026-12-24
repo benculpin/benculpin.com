@@ -370,19 +370,12 @@ p { margin: 0 0 1em; }
   color: var(--muted);
 }
 .quotes .who { color: var(--text); }
-.quotes img,
-.quotes .initials {
+.quotes img {
   flex: none;
   width: 52px;
   height: 52px;
   border-radius: 50%;
   object-fit: cover;
-}
-.quotes .initials {
-  display: grid;
-  place-items: center;
-  background: var(--pale);
-  border: 1px solid var(--hairline);
 }
 /* Each mark has its own height so the six look equally heavy side by side. */
 .logo-row {
