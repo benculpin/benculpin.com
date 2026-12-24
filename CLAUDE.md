@@ -29,8 +29,7 @@ Read this before the README, and before changing anything.
 - **8 Dec 2026, live:** PR #19 `preview/scotland` merged at Ben's request:, the Scotland set (July
   2026, 12 photos + cover, story layout), sent from Ben's phone. Five of its photos were in the deleted Kite day dummy; Ben chose
   them himself for this set, so that rule does not block them.
-- **24 Dec 2026, on a preview branch, waiting on Ben:** four small fixes
-  (branch `claude/project-thread-c6kcpz`). The What is Research? slides are
+- **24 Dec 2026, live:** PR #20 merged at Ben's request, four small fixes. The What is Research? slides are
   hosted here instead of SlideShare, using the 21 March 2023 PDF from Ben's
   personal Drive (Ben confirmed the version). Notebook tab title, typos in
   five notes, and a lighter About portrait (1620x1080).
