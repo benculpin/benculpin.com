@@ -33,6 +33,9 @@ Read this before the README, and before changing anything.
   hosted here instead of SlideShare, using the 21 March 2023 PDF from Ben's
   personal Drive (Ben confirmed the version). Notebook tab title, typos in
   five notes, and a lighter About portrait (1620x1080).
+- **24 Dec 2026, open draft PR (`claude/project-thread-01qm8z`):** two About wording changes
+  Ben asked for: a line above My Roots, and Jason's quote ending at "We love
+  working with him". Waiting on Ben to approve the wording of the new line.
 - **Adding content:** follow `.claude/skills/add-to-site/SKILL.md`. Ben shares
   a note, photos, a film or a podcast change; Claude puts it on a preview
   branch, sends him the preview link, and he merges.
