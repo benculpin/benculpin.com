@@ -14,4 +14,4 @@ I was recently asked what this role might mean to me, to which my answer was qui
 
 While I’ve known about the synergies of these dates since day 1, it wasn’t until last week that I considered it through the lens of my late grandpa.
 
-The circle has gone full cirlce, it has even overlapped and I can now see into the past and the future. These principles of how to live and thrive are within me, and were shown to me through loving example. This is what I shall offer. This is the role.
+The circle has gone full circle, it has even overlapped and I can now see into the past and the future. These principles of how to live and thrive are within me, and were shown to me through loving example. This is what I shall offer. This is the role.

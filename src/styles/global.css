@@ -912,6 +912,34 @@ p { margin: 0 0 1em; }
 }
 .article-body iframe { width: 100%; max-width: 100%; }
 .article-body img { margin: 1.5em 0; }
+/* Slides in a note: one at a time, swipe or use the buttons */
+.slides-strip {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  border: 1px solid #ccc;
+}
+.article-body .slides-strip img {
+  flex: 0 0 100%;
+  width: 100%;
+  margin: 0;
+  scroll-snap-align: start;
+}
+.slides-nav {
+  display: flex;
+  gap: 8px 28px;
+  margin-top: 10px;
+  font-size: 1rem;
+}
+.slides-nav button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
 .stub-note { color: var(--muted); font-style: italic; }
 @media (max-width: 767px) {
   .article-hero-inner { grid-template-columns: 1fr; }
