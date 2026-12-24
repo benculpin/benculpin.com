@@ -33,6 +33,13 @@ Read this before the README, and before changing anything.
   hosted here instead of SlideShare, using the 21 March 2023 PDF from Ben's
   personal Drive (Ben confirmed the version). Notebook tab title, typos in
   five notes, and a lighter About portrait (1620x1080).
+- **24 Dec 2026, live:** PR #21 merged at Ben's request, About page. "This is the
+  craft I've built over the years." opens the paragraph under My Roots. Quotes
+  from Jason, Jon Haywood and Pierre-Laurent Baudey sit side by side, no
+  rotation (words from Ben's 2024 resume, photos cropped from LinkedIn; Ben
+  confirmed Jon and Pierre-Laurent gave permission). Jason's quote now ends at
+  "We love working with him". Client logos are one even row, from trimmed grey
+  copies in `images/about/logos/`, and the page no longer scrolls sideways on phones.
 - **Adding content:** follow `.claude/skills/add-to-site/SKILL.md`. Ben shares
   a note, photos, a film or a podcast change; Claude puts it on a preview
   branch, sends him the preview link, and he merges.
